@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5fb">
+  <meta name="description" content="Muhammad Yousaf Ijaz — Full-Stack Developer.">
+  <title>Muhammad Yousaf Ijaz · Full-Stack Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f5fb;
+      --card: #ffffff;
+      --text: #19223a;
+      --muted: #65708a;
+      --line: #e5e9f2;
+      --accent: #5146e5;
+      --accent-soft: #efefff;
+      --badge-text: #453ac8;
+      --shadow: 0 24px 70px rgba(32, 43, 78, .12);
+      --focus: #766bff;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111522;
+      --card: #1b2131;
+      --text: #f2f4fc;
+      --muted: #aab3c8;
+      --line: #30384b;
+      --accent: #a79fff;
+      --accent-soft: #302e51;
+      --badge-text: #d0ccff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+      --focus: #b2acff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { min-width: 320px; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    :root[data-theme="dark"] body { background: var(--page); }
+
+    button, a { font: inherit; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .profile-card {
+      width: min(100%, 440px);
+      position: relative;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .icon-button, .download-trigger {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--card);
+      cursor: pointer;
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 140ms ease;
+    }
+
+    .icon-button {
+      width: 42px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .icon-button:hover, .download-trigger:hover { background: var(--accent-soft); }
+    .icon-button:active, .download-trigger:active { transform: translateY(1px); }
+    .icon-button svg { width: 19px; height: 19px; }
+
+    .download-wrap { position: relative; }
+
+    .download-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .download-trigger svg { width: 17px; height: 17px; }
+
+    .download-menu {
+      position: absolute;
+      z-index: 2;
+      top: calc(100% + 9px);
+      right: 0;
+      width: max-content;
+      min-width: 205px;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 14px 32px rgba(20, 28, 50, .16);
+    }
+
+    .download-menu[hidden] { display: none; }
+
+    .download-menu button {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-size: .9rem;
+    }
+
+    .download-menu button:hover, .download-menu button:focus-visible { background: var(--accent-soft); }
+
+    .profile-header { text-align: center; }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 19px;
+      display: grid;
+      place-items: center;
+      border: 5px solid var(--accent-soft);
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.85rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+
+    :root[data-theme="dark"] .avatar { color: #17152f; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 6vw, 1.8rem);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+      overflow-wrap: anywhere;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 650;
+    }
+
+    .bio {
+      max-width: 33ch;
+      margin: 17px auto 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: .96rem;
+    }
+
+    .skills-section { margin-top: 25px; text-align: center; }
+
+    .section-label {
+      margin: 0 0 11px;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-badge {
+      padding: 7px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--badge-text);
+      font-size: .86rem;
+      font-weight: 650;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px 0 0;
+      padding: 21px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color 220ms ease, background-color 220ms ease;
+    }
+
+    .contact-links a:hover { color: var(--accent); background: var(--accent-soft); }
+    .contact-links svg { width: 17px; height: 17px; flex: none; }
+
+    .toast {
+      position: fixed;
+      z-index: 5;
+      right: 20px;
+      bottom: 20px;
+      max-width: calc(100vw - 40px);
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-size: .9rem;
+    }
+
+    .toast[hidden] { display: none; }
+
+    @media (max-width: 380px) {
+      body { padding: 16px 12px; }
+      .profile-card { padding: 19px 16px; border-radius: 20px; }
+      .card-actions { margin-bottom: 16px; }
+      .contact-links { gap: 2px; }
+      .contact-links a { padding-inline: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="profile-card" id="profile-card" aria-labelledby="profile-name">
+      <div class="card-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <div class="download-wrap">
+          <button class="download-trigger" id="download-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="download-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+            Download
+          </button>
+          <ul class="download-menu" id="download-menu" role="menu" aria-labelledby="download-trigger" hidden>
+            <li role="none"><button type="button" role="menuitem" tabindex="-1" data-download="contact">Save Contact (.vcf)</button></li>
+            <li role="none"><button type="button" role="menuitem" tabindex="-1" data-download="png">Download as PNG</button></li>
+            <li role="none"><button type="button" role="menuitem" tabindex="-1" data-download="jpeg">Download as JPEG</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <header class="profile-header">
+        <div class="avatar" aria-label="Avatar initials MY">MY</div>
+        <h1 id="profile-name">Muhammad Yousaf Ijaz</h1>
+        <p class="role">Full-Stack Developer</p>
+        <p class="bio">I build useful things for the web.</p>
+      </header>
+
+      <section class="skills-section" aria-labelledby="skills-heading">
+        <h2 class="section-label" id="skills-heading">Technical skills</h2>
+        <ul class="skills" id="skills-list">
+          <li class="skill-badge">React</li>
+          <li class="skill-badge">Node.js</li>
+          <li class="skill-badge">Python</li>
+        </ul>
+      </section>
+
+      <nav aria-label="Contact links">
+        <ul class="contact-links">
+          <li><a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.23-1.65-1.23-1.65-1.01-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.06 1.14a10.65 10.65 0 0 1 5.57 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.77 1.14 2.99 0 4.28-2.6 5.22-5.08 5.5.4.35.76 1.02.76 2.06v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            GitHub
+          </a></li>
+          <li><a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.97V9.02h2.96v9.43ZM6.45 7.73a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12 10.72h-2.95v-4.59c0-1.1-.02-2.51-1.53-2.51-1.54 0-1.78 1.2-1.78 2.43v4.67H9.24V9.02h2.83v1.29h.04c.4-.74 1.36-1.53 2.8-1.53 2.99 0 3.54 1.97 3.54 4.53v5.14Z"/></svg>
+            LinkedIn
+          </a></li>
+          <li><a href="mailto:muhammad@example.com" aria-label="Email Muhammad Yousaf Ijaz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            Email
+          </a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const downloadTrigger = document.getElementById('download-trigger');
+      const downloadMenu = document.getElementById('download-menu');
+      const menuItems = Array.from(downloadMenu.querySelectorAll('[role="menuitem"]'));
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+      const moonIcon = '<path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.6 8.6 0 1 0 20.4 15.2Z"/>';
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function setTheme(theme, save = true) {
+        root.dataset.theme = theme;
+        const nextMode = theme === 'dark' ? 'light' : 'dark';
+        themeToggle.setAttribute('aria-label', `Switch to ${nextMode} mode`);
+        themeToggle.title = `Switch to ${nextMode} mode`;
+        themeIcon.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111522' : '#f3f5fb';
+        if (save) {
+          try { localStorage.setItem('profile-card-theme', theme); } catch (_) { /* Storage may be unavailable in private contexts. */ }
+        }
+      }
+
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem('profile-card-theme'); } catch (_) { /* Fall back to system preference. */ }
+      setTheme(storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : (systemPrefersDark.matches ? 'dark' : 'light'), false);
+
+      themeToggle.addEventListener('click', () => {
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      function openMenu(focusFirst = false) {
+        downloadMenu.hidden = false;
+        downloadTrigger.setAttribute('aria-expanded', 'true');
+        if (focusFirst) menuItems[0].focus();
+      }
+
+      function closeMenu(returnFocus = false) {
+        downloadMenu.hidden = true;
+        downloadTrigger.setAttribute('aria-expanded', 'false');
+        if (returnFocus) downloadTrigger.focus();
+      }
+
+      downloadTrigger.addEventListener('click', () => {
+        if (downloadMenu.hidden) openMenu();
+        else closeMenu();
+      });
+
+      downloadTrigger.addEventListener('keydown', (event) => {
+        if ((event.key === 'Enter' || event.key === ' ') && downloadMenu.hidden) {
+          event.preventDefault();
+          openMenu(true);
+        }
+        if (event.key === 'ArrowDown') { event.preventDefault(); openMenu(true); }
+        if (event.key === 'ArrowUp') { event.preventDefault(); openMenu(); menuItems[menuItems.length - 1].focus(); }
+        if (event.key === 'Escape' && !downloadMenu.hidden) { event.preventDefault(); closeMenu(true); }
+      });
+
+      downloadMenu.addEventListener('keydown', (event) => {
+        const index = menuItems.indexOf(document.activeElement);
+        let target = null;
+        if (event.key === 'ArrowDown') target = (index + 1) % menuItems.length;
+        else if (event.key === 'ArrowUp') target = (index - 1 + menuItems.length) % menuItems.length;
+        else if (event.key === 'Home') target = 0;
+        else if (event.key === 'End') target = menuItems.length - 1;
+        else if (event.key === 'Escape') { event.preventDefault(); closeMenu(true); return; }
+        else if (event.key === 'Tab') { closeMenu(); return; }
+        if (target !== null) { event.preventDefault(); menuItems[target].focus(); }
+      });
+
+      document.addEventListener('pointerdown', (event) => {
+        if (!downloadMenu.hidden && !event.target.closest('.download-wrap')) closeMenu();
+      });
+
+      document.addEventListener('focusin', (event) => {
+        if (!downloadMenu.hidden && !event.target.closest('.download-wrap')) closeMenu();
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2000);
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = filename;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function saveContact() {
+        const vCard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Ijaz;Muhammad Yousaf;;;',
+          'FN:Muhammad Yousaf Ijaz',
+          'TITLE:Full-Stack Developer',
+          'EMAIL:muhammad@example.com',
+          'URL:https://www.linkedin.com/in/yourusername',
+          'END:VCARD'
+        ].join('\r\n');
+        downloadBlob(new Blob([vCard], { type: 'text/vcard;charset=utf-8' }), 'Muhammad-Yousaf-Ijaz.vcf');
+        showToast('Contact saved');
+      }
+
+      function canvasColors() {
+        const styles = getComputedStyle(root);
+        return {
+          page: styles.getPropertyValue('--page').trim(),
+          card: styles.getPropertyValue('--card').trim(),
+          text: styles.getPropertyValue('--text').trim(),
+          muted: styles.getPropertyValue('--muted').trim(),
+          accent: styles.getPropertyValue('--accent').trim(),
+          accentSoft: styles.getPropertyValue('--accent-soft').trim(),
+          badgeText: styles.getPropertyValue('--badge-text').trim(),
+          line: styles.getPropertyValue('--line').trim()
+        };
+      }
+
+      function roundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, width, height, radius);
+      }
+
+      function drawProfileCanvas(format) {
+        const width = 720;
+        const height = 620;
+        const ratio = Math.max(1, window.devicePixelRatio || 1);
+        const canvas = document.createElement('canvas');
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        const ctx = canvas.getContext('2d');
+        const colors = canvasColors();
+        ctx.scale(ratio, ratio);
+
+        // JPEG needs an opaque base; PNG uses the same active theme surface.
+        ctx.fillStyle = colors.page;
+        ctx.fillRect(0, 0, width, height);
+        roundedRect(ctx, 30, 25, 660, 570, 28);
+        ctx.fillStyle = colors.card;
+        ctx.fill();
+        ctx.strokeStyle = colors.line;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(width / 2, 145, 62, 0, Math.PI * 2);
+        ctx.fillStyle = colors.accentSoft;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(width / 2, 145, 53, 0, Math.PI * 2);
+        ctx.fillStyle = colors.accent;
+        ctx.fill();
+        ctx.fillStyle = root.dataset.theme === 'dark' ? '#17152f' : '#ffffff';
+        ctx.font = '700 38px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('MY', width / 2, 146);
+
+        ctx.fillStyle = colors.text;
+        ctx.font = '700 34px system-ui, sans-serif';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('Muhammad Yousaf Ijaz', width / 2, 253);
+        ctx.fillStyle = colors.accent;
+        ctx.font = '600 21px system-ui, sans-serif';
+        ctx.fillText('Full-Stack Developer', width / 2, 291);
+        ctx.fillStyle = colors.muted;
+        ctx.font = '17px system-ui, sans-serif';
+        ctx.fillText('I build useful things for the web.', width / 2, 348);
+
+        const labels = ['React', 'Node.js', 'Python'];
+        const badgeWidths = [95, 112, 101];
+        const gap = 12;
+        let x = (width - badgeWidths.reduce((a, b) => a + b, 0) - gap * (labels.length - 1)) / 2;
+        labels.forEach((label, index) => {
+          const badgeWidth = badgeWidths[index];
+          roundedRect(ctx, x, 420, badgeWidth, 42, 21);
+          ctx.fillStyle = colors.accentSoft;
+          ctx.fill();
+          ctx.fillStyle = colors.badgeText;
+          ctx.font = '600 17px system-ui, sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, x + badgeWidth / 2, 441);
+          x += badgeWidth + gap;
+        });
+
+        const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+        const filename = format === 'jpeg' ? 'Muhammad-Yousaf-Ijaz-card.jpg' : 'Muhammad-Yousaf-Ijaz-card.png';
+        canvas.toBlob((blob) => {
+          if (!blob) { showToast('Could not create image'); return; }
+          downloadBlob(blob, filename);
+          showToast(format === 'jpeg' ? 'JPEG downloaded' : 'PNG downloaded');
+        }, mime, format === 'jpeg' ? 0.92 : undefined);
+      }
+
+      downloadMenu.addEventListener('click', (event) => {
+        const item = event.target.closest('[data-download]');
+        if (!item) return;
+        const action = item.dataset.download;
+        closeMenu(true);
+        if (action === 'contact') saveContact();
+        else drawProfileCanvas(action);
+      });
+    })();
+  </script>
+</body>
+</html>
